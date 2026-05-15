@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillRise — Learn. Build. Earn.</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0f12;
+    --ink2: #3a3f4a;
+    --ink3: #7a8090;
+    --paper: #f7f6f2;
+    --white: #ffffff;
+    --accent: #1a56e8;
+    --accent2: #0fd98a;
+    --accent3: #ff5c3a;
+    --card-bg: #ffffff;
+    --border: rgba(13,15,18,0.08);
+    --shadow: 0 2px 24px rgba(13,15,18,0.07);
+    --shadow-lg: 0 8px 48px rgba(13,15,18,0.12);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 64px;
+    background: rgba(247,246,242,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Sora', sans-serif;
+    font-weight: 800; font-size: 1.25rem; color: var(--ink);
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 0.875rem; color: var(--ink2); text-decoration: none; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--ink); color: var(--white);
+    padding: 8px 20px; border-radius: 8px;
+    font-size: 0.875rem; font-weight: 600;
+    text-decoration: none; transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 5vw 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(26,86,232,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 50% at 20% 80%, rgba(15,217,138,0.06) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 680px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 100px; padding: 5px 14px 5px 8px;
+    font-size: 0.78rem; font-weight: 600; color: var(--ink2);
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag .dot { width: 8px; height: 8px; background: var(--accent2); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(2.5rem, 5.5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  h1 .strike { position: relative; }
+  h1 .strike::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 55%;
+    height: 4px; background: var(--accent3); border-radius: 2px;
+  }
+  .hero-sub {
+    margin-top: 20px; font-size: 1.1rem; color: var(--ink2);
+    max-width: 520px; line-height: 1.7;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--accent); color: var(--white);
+    padding: 14px 28px; border-radius: 10px;
+    font-size: 0.95rem; font-weight: 600; text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(26,86,232,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(26,86,232,0.4); }
+  .btn-outline {
+    background: transparent; color: var(--ink);
+    padding: 14px 28px; border-radius: 10px;
+    font-size: 0.95rem; font-weight: 600; text-decoration: none;
+    border: 1.5px solid var(--border);
+    transition: border-color .2s, transform .2s;
+  }
+  .btn-outline:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 36px; margin-top: 52px; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat-num { font-family: 'Sora', sans-serif; font-size: 1.7rem; font-weight: 800; color: var(--ink); }
+  .stat-label { font-size: 0.8rem; color: var(--ink3); margin-top: 2px; }
+
+  /* FLOATING CARDS */
+  .hero-visual {
+    position: absolute; right: 5vw; top: 50%; transform: translateY(-50%);
+    z-index: 1; display: flex; flex-direction: column; gap: 14px;
+    animation: fadeLeft 0.8s 0.3s ease both;
+  }
+  @keyframes fadeLeft { from { opacity:0; transform: translateY(-50%) translateX(40px); } to { opacity:1; transform: translateY(-50%) translateX(0); } }
+  .float-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 18px;
+    box-shadow: var(--shadow);
+    min-width: 220px;
+  }
+  .float-card .fc-label { font-size: 0.72rem; font-weight: 600; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .float-card .fc-val { font-family: 'Sora', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--ink); }
+  .float-card .fc-sub { font-size: 0.8rem; color: var(--ink3); margin-top: 2px; }
+  .fc-pill { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; }
+  .fc-green { background: rgba(15,217,138,0.12); color: #0a9f65; }
+  .fc-blue { background: rgba(26,86,232,0.1); color: var(--accent); }
+
+  @keyframes fadeUp { from { opacity:0; transform: translateY(24px); } to { opacity:1; transform: translateY(0); } }
+
+  /* SECTION SHARED */
+  section { padding: 88px 5vw; }
+  .section-label {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
+    color: var(--ink); max-width: 560px;
+  }
+  .section-sub { font-size: 1rem; color: var(--ink2); margin-top: 12px; max-width: 520px; line-height: 1.7; }
+
+  /* WHAT WE OFFER */
+  .offers-section { background: var(--white); }
+  .offers-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px; margin-top: 48px;
+  }
+  .offer-card {
+    background: var(--paper); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px 24px;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    cursor: pointer; position: relative; overflow: hidden;
+  }
+  .offer-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(26,86,232,0.04), transparent);
+    opacity: 0; transition: opacity .25s;
+  }
+  .offer-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(26,86,232,0.2); }
+  .offer-card:hover::before { opacity: 1; }
+  .offer-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 16px;
+  }
+  .ic-blue { background: rgba(26,86,232,0.1); }
+  .ic-green { background: rgba(15,217,138,0.12); }
+  .ic-coral { background: rgba(255,92,58,0.1); }
+  .ic-purple { background: rgba(120,90,220,0.1); }
+  .offer-title { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--ink); margin-bottom: 8px; }
+  .offer-desc { font-size: 0.875rem; color: var(--ink2); line-height: 1.6; }
+  .offer-price { margin-top: 16px; font-weight: 700; font-size: 0.9rem; color: var(--accent); }
+
+  /* COURSES */
+  .courses-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px; margin-top: 48px;
+  }
+  .course-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .course-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .course-thumb {
+    height: 140px; display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; position: relative; overflow: hidden;
+  }
+  .ct-blue { background: linear-gradient(135deg, #1a56e8 0%, #4f8ef7 100%); }
+  .ct-green { background: linear-gradient(135deg, #0fd98a 0%, #00b87a 100%); }
+  .ct-dark { background: linear-gradient(135deg, #1a1d24 0%, #2d3244 100%); }
+  .ct-orange { background: linear-gradient(135deg, #ff5c3a 0%, #ff9060 100%); }
+  .course-body { padding: 18px 20px 20px; }
+  .course-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .course-title { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1rem; color: var(--ink); margin-bottom: 6px; line-height: 1.4; }
+  .course-meta { display: flex; gap: 12px; font-size: 0.78rem; color: var(--ink3); margin-bottom: 14px; }
+  .course-footer { display: flex; align-items: center; justify-content: space-between; }
+  .course-price { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--ink); }
+  .course-price .orig { font-size: 0.8rem; font-weight: 400; color: var(--ink3); text-decoration: line-through; margin-left: 6px; }
+  .btn-sm {
+    background: var(--ink); color: var(--white);
+    padding: 8px 16px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+    text-decoration: none; transition: background .2s;
+  }
+  .btn-sm:hover { background: var(--accent); }
+
+  /* TOOLS */
+  .tools-section { background: var(--ink); color: var(--white); }
+  .tools-section .section-label { color: var(--accent2); }
+  .tools-section .section-title { color: var(--white); }
+  .tools-section .section-sub { color: rgba(255,255,255,0.55); }
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px; margin-top: 48px;
+  }
+  .tool-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 22px 20px;
+    transition: background .25s, transform .25s;
+  }
+  .tool-card:hover { background: rgba(255,255,255,0.09); transform: translateY(-3px); }
+  .tool-emoji { font-size: 1.6rem; margin-bottom: 12px; }
+  .tool-name { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--white); margin-bottom: 6px; }
+  .tool-desc { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.55; }
+  .tool-badge { margin-top: 12px; display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; }
+  .tb-free { background: rgba(15,217,138,0.15); color: var(--accent2); }
+  .tb-paid { background: rgba(26,86,232,0.2); color: #7aa8ff; }
+
+  /* HOW IT WORKS */
+  .steps { display: flex; flex-direction: column; gap: 0; margin-top: 52px; max-width: 620px; }
+  .step { display: flex; gap: 24px; padding-bottom: 36px; position: relative; }
+  .step:not(:last-child)::before {
+    content: ''; position: absolute; left: 19px; top: 44px; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .step-num {
+    flex-shrink: 0; width: 40px; height: 40px;
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: 'Sora', sans-serif; font-weight: 800; font-size: 0.85rem; color: var(--ink);
+  }
+  .step-content .step-title { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1rem; color: var(--ink); margin-bottom: 6px; }
+  .step-content .step-desc { font-size: 0.875rem; color: var(--ink2); line-height: 1.65; }
+
+  /* SERVICES */
+  .services-section { background: var(--white); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 48px; }
+  .service-card {
+    border: 1px solid var(--border); border-radius: 16px; padding: 28px 26px;
+    background: var(--paper);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .service-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+  .service-title { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+  .service-price-tag {
+    font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1rem;
+    color: var(--accent); background: rgba(26,86,232,0.08);
+    padding: 4px 10px; border-radius: 8px;
+  }
+  .service-desc { font-size: 0.875rem; color: var(--ink2); line-height: 1.65; margin-bottom: 16px; }
+  .service-includes { list-style: none; }
+  .service-includes li { font-size: 0.82rem; color: var(--ink2); padding: 4px 0; display: flex; gap: 8px; }
+  .service-includes li::before { content: '✓'; color: var(--accent2); font-weight: 700; flex-shrink: 0; }
+  .service-cta { margin-top: 20px; display: block; text-align: center; }
+
+  /* TESTIMONIALS */
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 48px; }
+  .testi-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px 22px;
+  }
+  .testi-stars { color: #f5a623; font-size: 0.85rem; margin-bottom: 12px; }
+  .testi-text { font-size: 0.9rem; color: var(--ink2); line-height: 1.7; font-style: italic; margin-bottom: 16px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem; color: var(--white);
+  }
+  .av1 { background: linear-gradient(135deg, #1a56e8, #4f8ef7); }
+  .av2 { background: linear-gradient(135deg, #0fd98a, #00b87a); }
+  .av3 { background: linear-gradient(135deg, #ff5c3a, #ff9060); }
+  .av4 { background: linear-gradient(135deg, #785adc, #a78bfa); }
+  .testi-name { font-weight: 600; font-size: 0.875rem; color: var(--ink); }
+  .testi-role { font-size: 0.78rem; color: var(--ink3); }
+
+  /* CTA BANNER */
+  .cta-section {
+    background: var(--accent); color: var(--white);
+    text-align: center; padding: 88px 5vw;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(255,255,255,0.08), transparent);
+  }
+  .cta-section h2 {
+    font-family: 'Sora', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800; letter-spacing: -0.03em; position: relative; z-index: 1;
+  }
+  .cta-section p { font-size: 1.05rem; opacity: 0.8; margin: 14px auto 32px; max-width: 480px; position: relative; z-index: 1; }
+  .btn-white {
+    background: var(--white); color: var(--accent);
+    padding: 14px 32px; border-radius: 10px;
+    font-size: 0.95rem; font-weight: 700;
+    text-decoration: none; display: inline-block;
+    transition: transform .2s, box-shadow .2s;
+    position: relative; z-index: 1;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.15); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.5);
+    padding: 48px 5vw 32px;
+  }
+  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 32px; margin-bottom: 40px; }
+  .footer-logo { font-family: 'Sora', sans-serif; font-size: 1.2rem; font-weight: 800; color: var(--white); letter-spacing: -0.03em; margin-bottom: 8px; }
+  .footer-logo span { color: var(--accent2); }
+  .footer-tagline { font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+  .footer-links h4 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.7); margin-bottom: 14px; }
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-links a { font-size: 0.85rem; color: rgba(255,255,255,0.45); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom p { font-size: 0.8rem; }
+  .footer-socials { display: flex; gap: 16px; }
+  .footer-socials a { font-size: 0.82rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color .2s; }
+  .footer-socials a:hover { color: var(--white); }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-visual { display: none; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .hero-stats { gap: 24px; }
+    .hero-actions { flex-direction: column; }
+    .btn-primary, .btn-outline { text-align: center; }
+  }
+
+  /* MOBILE MENU */
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; color: var(--ink); font-size: 1.3rem; }
+  @media (max-width: 900px) { .menu-toggle { display: block; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Skill<span>Rise</span></a>
+  <ul class="nav-links">
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">How it works</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Started →</a>
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="dot"></span>
+      India's modern skills platform
+    </div>
+    <h1>
+      Learn skills.<br>
+      <em>Land your dream</em><br>
+      job today.
+    </h1>
+    <p class="hero-sub">
+      From AI tools to web design — we teach the <strong>modern skills</strong> that get you hired, then help you earn more with our tools and services ecosystem.
+    </p>
+    <div class="hero-actions">
+      <a href="#courses" class="btn-primary">Explore Courses →</a>
+      <a href="#services" class="btn-outline">Hire Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">2,400+</div>
+        <div class="stat-label">Students trained</div>
+      </div>
+      <div>
+        <div class="stat-num">94%</div>
+        <div class="stat-label">Placement rate</div>
+      </div>
+      <div>
+        <div class="stat-num">₹8–20 LPA</div>
+        <div class="stat-label">Avg. package gained</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="float-card">
+      <div class="fc-label">This month's earnings</div>
+      <div class="fc-val">₹1,24,800</div>
+      <div class="fc-sub"><span class="fc-pill fc-green">↑ 32%</span> vs last month</div>
+    </div>
+    <div class="float-card">
+      <div class="fc-label">New enrollment today</div>
+      <div class="fc-val">47 students</div>
+      <div class="fc-sub"><span class="fc-pill fc-blue">Live</span> AI Tools Bootcamp</div>
+    </div>
+    <div class="float-card">
+      <div class="fc-label">Tools sold this week</div>
+      <div class="fc-val">183 downloads</div>
+      <div class="fc-sub">Notion + Prompt packs</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE OFFER -->
+<section class="offers-section">
+  <div class="section-label">What we offer</div>
+  <h2 class="section-title">Everything you need to grow your career & income</h2>
+  <p class="section-sub">Three powerful pillars — learn modern skills, use smart tools, hire expert services.</p>
+  <div class="offers-grid reveal">
+    <div class="offer-card">
+      <div class="offer-icon ic-blue">🎓</div>
+      <div class="offer-title">Online Courses</div>
+      <div class="offer-desc">Job-focused courses on AI, web design, data, no-code, and modern workplace skills. Learn at your pace.</div>
+      <div class="offer-price">Starting ₹999 →</div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-icon ic-green">⚡</div>
+      <div class="offer-title">Digital Tools & Templates</div>
+      <div class="offer-desc">Plug-and-play Notion dashboards, AI prompt packs, Excel trackers, and automation workflows.</div>
+      <div class="offer-price">Starting ₹299 →</div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-icon ic-coral">🌐</div>
+      <div class="offer-title">Website Services</div>
+      <div class="offer-desc">Professional websites for your business or portfolio. Monthly subscription model — no big upfront cost.</div>
+      <div class="offer-price">From ₹3,999/mo →</div>
+    </div>
+    <div class="offer-card">
+      <div class="offer-icon ic-purple">🤝</div>
+      <div class="offer-title">1-on-1 Mentorship</div>
+      <div class="offer-desc">Personal guidance sessions to help you crack interviews, choose a career path, or grow your freelance income.</div>
+      <div class="offer-price">₹1,500/session →</div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-label">Popular courses</div>
+  <h2 class="section-title">High-income skills for any background</h2>
+  <p class="section-sub">You don't need a tech degree. You just need the right skills.</p>
+  <div class="courses-grid reveal">
+    <div class="course-card">
+      <div class="course-thumb ct-blue">🤖</div>
+      <div class="course-body">
+        <div class="course-tag">AI & Productivity</div>
+        <div class="course-title">ChatGPT & AI Tools Masterclass</div>
+        <div class="course-meta"><span>⏱ 18 hrs</span><span>⭐ 4.9</span><span>👥 1,240</span></div>
+        <div class="course-footer">
+          <div class="course-price">₹999 <span class="orig">₹2,999</span></div>
+          <a href="#contact" class="btn-sm">Enroll</a>
+        </div>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-thumb ct-green">💻</div>
+      <div class="course-body">
+        <div class="course-tag">Web Design</div>
+        <div class="course-title">Build Websites — Zero to Pro</div>
+        <div class="course-meta"><span>⏱ 24 hrs</span><span>⭐ 4.8</span><span>👥 890</span></div>
+        <div class="course-footer">
+          <div class="course-price">₹1,499 <span class="orig">₹3,999</span></div>
+          <a href="#contact" class="btn-sm">Enroll</a>
+        </div>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-thumb ct-dark">📊</div>
+      <div class="course-body">
+        <div class="course-tag">Data & Analytics</div>
+        <div class="course-title">Excel + Power BI for Job Seekers</div>
+        <div class="course-meta"><span>⏱ 14 hrs</span><span>⭐ 4.7</span><span>👥 620</span></div>
+        <div class="course-footer">
+          <div class="course-price">₹799 <span class="orig">₹1,999</span></div>
+          <a href="#contact" class="btn-sm">Enroll</a>
+        </div>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-thumb ct-orange">🚀</div>
+      <div class="course-body">
+        <div class="course-tag">Freelancing</div>
+        <div class="course-title">Earn Online: Freelance Income Blueprint</div>
+        <div class="course-meta"><span>⏱ 10 hrs</span><span>⭐ 4.9</span><span>👥 740</span></div>
+        <div class="course-footer">
+          <div class="course-price">₹1,199 <span class="orig">₹2,499</span></div>
+          <a href="#contact" class="btn-sm">Enroll</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIGITAL TOOLS -->
+<section id="tools" class="tools-section">
+  <div class="section-label">Digital tools store</div>
+  <h2 class="section-title" style="color:white;">Work smarter, not harder</h2>
+  <p class="section-sub">Download ready-made tools our students use daily to do in 1 hour what takes others a whole day.</p>
+  <div class="tools-grid reveal">
+    <div class="tool-card">
+      <div class="tool-emoji">🗂️</div>
+      <div class="tool-name">Ultimate Notion Workspace</div>
+      <div class="tool-desc">Complete productivity dashboard for students, freelancers & job seekers.</div>
+      <div class="tool-badge tb-paid">₹499</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-emoji">🧠</div>
+      <div class="tool-name">AI Prompt Pack — 300+ Prompts</div>
+      <div class="tool-desc">Golden prompts for marketing, coding, design, HR, and more.</div>
+      <div class="tool-badge tb-paid">₹699</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-emoji">📈</div>
+      <div class="tool-name">Job Tracker Excel Sheet</div>
+      <div class="tool-desc">Track applications, follow-ups, deadlines and offer letters in one place.</div>
+      <div class="tool-badge tb-free">Free</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-emoji">⚙️</div>
+      <div class="tool-name">Zapier Automation Kit</div>
+      <div class="tool-desc">Pre-built workflows for email, sheets, WhatsApp, and social media automation.</div>
+      <div class="tool-badge tb-paid">₹999</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-emoji">🎨</div>
+      <div class="tool-name">Canva Design Bundle</div>
+      <div class="tool-desc">200+ professional templates for resumes, presentations, social posts.</div>
+      <div class="tool-badge tb-paid">₹399</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-emoji">📝</div>
+      <div class="tool-name">Interview Prep Kit</div>
+      <div class="tool-desc">STAR answer templates, common questions bank, and negotiation scripts.</div>
+      <div class="tool-badge tb-free">Free</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:40px">
+    <a href="#contact" class="btn-white">Browse All Tools →</a>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="about">
+  <div class="section-label">How it works</div>
+  <h2 class="section-title">From zero to job-ready in weeks, not years</h2>
+  <p class="section-sub">A simple, proven path that has worked for 2,400+ of our students.</p>
+  <div class="steps reveal">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Pick your skill path</div>
+        <div class="step-desc">Choose from our curated learning paths based on your goal — getting hired, freelancing, or starting a business. No confusion, no overwhelm.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Learn with real projects</div>
+        <div class="step-desc">Every course is built around hands-on projects. You'll have a portfolio piece by the time you finish — not just a certificate.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Use our tools to work faster</div>
+        <div class="step-desc">Download the tools and templates used in the course. Start applying them immediately in your job, internship, or freelance projects.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Get placed or start earning</div>
+        <div class="step-desc">Our mentors review your portfolio and help you crack interviews. Many students land ₹8–20 LPA packages within 60 days of completing a course.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services-section">
+  <div class="section-label">Our services</div>
+  <h2 class="section-title">We build things for you too</h2>
+  <p class="section-sub">Need a website, digital presence, or custom tool? We build it — so you can focus on growing.</p>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-header">
+        <div class="service-title">Starter Website</div>
+        <div class="service-price-tag">₹3,999/mo</div>
+      </div>
+      <p class="service-desc">A clean, professional landing page for students, freelancers, and small businesses.</p>
+      <ul class="service-includes">
+        <li>1-page responsive website</li>
+        <li>Contact form & WhatsApp button</li>
+        <li>Mobile-first design</li>
+        <li>Monthly updates included</li>
+        <li>Hosting & SSL certificate</li>
+      </ul>
+      <a href="#contact" class="btn-sm service-cta">Get Started →</a>
+    </div>
+    <div class="service-card" style="border-color: rgba(26,86,232,0.3);">
+      <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">Most Popular</div>
+      <div class="service-header">
+        <div class="service-title">Business Website</div>
+        <div class="service-price-tag">₹6,999/mo</div>
+      </div>
+      <p class="service-desc">A full multi-page website to showcase your business, portfolio, or coaching brand.</p>
+      <ul class="service-includes">
+        <li>Up to 5 pages</li>
+        <li>Blog or portfolio section</li>
+        <li>SEO setup & Google listing</li>
+        <li>Payment gateway integration</li>
+        <li>Analytics dashboard</li>
+        <li>WhatsApp & email support</li>
+      </ul>
+      <a href="#contact" class="btn-primary service-cta">Get Started →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-header">
+        <div class="service-title">Custom Build</div>
+        <div class="service-price-tag">Custom</div>
+      </div>
+      <p class="service-desc">Need an EdTech platform, e-commerce store, or automation system? We'll build it for you.</p>
+      <ul class="service-includes">
+        <li>Full custom development</li>
+        <li>Student dashboard / LMS</li>
+        <li>Payment & enrollment flow</li>
+        <li>Team of designers + devs</li>
+        <li>Dedicated project manager</li>
+      </ul>
+      <a href="#contact" class="btn-sm service-cta">Talk to us →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="section-label">Student love</div>
+  <h2 class="section-title">Real results from real people</h2>
+  <div class="testi-grid reveal">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Maine AI tools ka course kiya aur 2 months mein ₹12 LPA ki job pack kar li. Course ne mujhe actual workplace skills sikhayi — sirf theory nahi."</p>
+      <div class="testi-author">
+        <div class="testi-avatar av1">P</div>
+        <div>
+          <div class="testi-name">Priya Sharma</div>
+          <div class="testi-role">Marketing Analyst, Bangalore</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Website service se mera coaching business online aa gaya. ₹3,999 mein ek professional website mil gayi. Bahut value for money hai."</p>
+      <div class="testi-author">
+        <div class="testi-avatar av2">R</div>
+        <div>
+          <div class="testi-name">Rahul Verma</div>
+          <div class="testi-role">Coaching Owner, Surat</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Notion dashboard aur AI prompt pack ne meri productivity 3x kar di. Abhi freelancing se ₹60,000+ per month kama rahi hun."</p>
+      <div class="testi-author">
+        <div class="testi-avatar av3">A</div>
+        <div>
+          <div class="testi-name">Anjali Patel</div>
+          <div class="testi-role">Freelancer, Ahmedabad</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Arts background tha, koi tech knowledge nahi. Phir bhi web design course se ₹9 LPA ka job mila. Best investment of my life."</p>
+      <div class="testi-author">
+        <div class="testi-avatar av4">M</div>
+        <div>
+          <div class="testi-name">Mohammed Shaikh</div>
+          <div class="testi-role">UI Designer, Pune</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-section" id="contact">
+  <h2>Start your journey today.</h2>
+  <p>Join 2,400+ students who chose to learn modern skills and changed their careers for good.</p>
+  <a href="mailto:hello@skillrise.in" class="btn-white">Contact Us on WhatsApp →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Skill<span>Rise</span></div>
+      <div class="footer-tagline">Learn. Build. Earn.</div>
+    </div>
+    <div class="footer-links">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="#courses">All Courses</a></li>
+        <li><a href="#tools">Tools Store</a></li>
+        <li><a href="#about">How it Works</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Website Design</a></li>
+        <li><a href="#services">Custom Build</a></li>
+        <li><a href="#contact">Mentorship</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 SkillRise. Made with ❤️ in India.</p>
+    <div class="footer-socials">
+      <a href="#">LinkedIn</a>
+      <a href="#">Instagram</a>
+      <a href="#">YouTube</a>
+      <a href="#">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Stagger children of reveal grids
+  document.querySelectorAll('.reveal').forEach(parent => {
+    Array.from(parent.children).forEach((child, i) => {
+      child.style.transitionDelay = (i * 0.08) + 's';
+    });
+  });
+
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    if (!links) return;
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'fixed';
+    links.style.top = '64px';
+    links.style.left = '0';
+    links.style.right = '0';
+    links.style.background = 'var(--paper)';
+    links.style.padding = '20px 5vw';
+    links.style.borderBottom = '1px solid var(--border)';
+  }
+</script>
+</body>
+</html>
